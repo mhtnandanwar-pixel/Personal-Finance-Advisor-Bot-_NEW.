@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f1e8">
+  <meta name="description" content="A calmer way to see your monthly budget. Private-first budget tools and educational guidance from Pennywise.">
+  <title>Pennywise — your money, in perspective</title>
+  <link rel="icon" href="/leaf.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Main navigation">
+      <a class="brand" href="#overview" aria-label="Pennywise home">
+        <span class="brand-mark"><img src="/leaf.svg" alt=""></span>
+        <span class="brand-name">pennywise<span class="brand-dot">.</span></span>
+      </a>
+      <div class="sidebar-label">YOUR SPACE</div>
+      <nav class="nav-list">
+        <a class="nav-link active" href="#overview"><span class="nav-icon">◫</span> Overview</a>
+        <a class="nav-link" href="#budget"><span class="nav-icon">≋</span> Monthly budget</a>
+        <a class="nav-link" href="#advisor"><span class="nav-icon">✳</span> Ask Penny</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-note"><span class="privacy-icon">◉</span><div><strong>No bank accounts linked</strong><p>Pennywise does not store your budget figures.</p></div></div>
+        <a class="help-link" href="#about">A note on this tool <span>↗</span></a>
+      </div>
+    </aside>
+
+    <main class="main-content" id="overview">
+      <header class="topbar">
+        <div class="breadcrumb"><span>My workspace</span><span class="crumb-divider">/</span><strong>Overview</strong></div>
+        <div class="topbar-right"><span class="month-pill"><span class="tiny-spark">✳</span> Your monthly picture</span><span class="avatar" aria-label="Personal workspace">Y</span></div>
+      </header>
+
+      <section class="welcome-row">
+        <div><p class="eyebrow"><span class="eyebrow-line"></span> MONEY, WITH A LITTLE MORE CLARITY</p><h1>A little more room<br>in your <em>month.</em></h1><p class="welcome-copy">A clear view of what comes in, what goes out, and what you might set aside.</p></div>
+        <div class="welcome-stamp" aria-hidden="true"><span class="stamp-sun">✳</span><span>GROW AT<br>YOUR OWN<br>PACE</span></div>
+      </section>
+
+      <section class="hero-card" aria-labelledby="balance-title">
+        <div class="hero-main">
+          <div class="hero-label"><span class="hero-leaf">✦</span> YOUR MONTHLY SNAPSHOT</div>
+          <h2 id="balance-title">Room to work with</h2>
+          <p class="hero-subtitle">Income minus the spending you’ve entered</p>
+          <div class="balance-value" id="remaining-total" aria-live="polite">₹ 0</div>
+          <div class="balance-note"><span class="balance-note-dot"></span><span id="balance-note">Add your figures below to get a personal snapshot.</span></div>
+        </div>
+        <div class="hero-side">
+          <div class="side-stat"><div class="side-stat-top"><span>MONTHLY INCOME</span><span class="side-icon">↗</span></div><strong id="income-total">₹ 0</strong><small>What comes in</small></div>
+          <div class="stat-separator"></div>
+          <div class="side-stat"><div class="side-stat-top"><span>MONTHLY SPENDING</span><span class="side-icon spend-icon">↘</span></div><strong id="expense-total">₹ 0</strong><small>What goes out</small></div>
+        </div>
+        <div class="hero-decoration" aria-hidden="true">✳</div>
+      </section>
+
+      <section class="metrics-row" aria-label="Budget insights">
+        <article class="metric-card savings-metric"><div class="metric-head"><span>SAVINGS RATE</span><span class="metric-icon">◌</span></div><div class="metric-value"><strong id="savings-rate">0%</strong><span id="rate-status">—</span></div><div class="meter"><span id="rate-meter"></span></div><p>Share of income left after listed spending</p></article>
+        <article class="metric-card"><div class="metric-head"><span>YEARLY PACE*</span><span class="metric-icon flower">✳</span></div><div class="metric-value"><strong id="yearly-pace">₹ 0</strong></div><p>Monthly amount left × 12, if this month repeats</p></article>
+        <article class="metric-card goal-metric"><div class="metric-head"><span>SAVINGS GOAL</span><span class="metric-icon">↗</span></div><div class="goal-display"><div class="goal-copy"><strong id="goal-progress-label">0%</strong><span id="goal-caption">Enter your goal below</span></div><div class="goal-arc" id="goal-arc"><span>✦</span></div></div><p>Progress is based on current savings entered</p></article>
+      </section>
+
+      <section class="section-heading" id="budget"><div><p class="eyebrow section-eyebrow">THE MONTHLY LEDGER</p><h2>Your budget, at a glance</h2></div><span class="edit-hint"><span class="edit-pencil">✎</span> Edit any amount</span></section>
+      <section class="ledger-grid">
+        <article class="panel budget-panel">
+          <div class="panel-title-row"><div><h3>Money in & out</h3><p>Use take-home income and monthly amounts.</p></div><div class="panel-actions"><span class="panel-tag">MONTHLY · INR</span><button class="export-button" id="export-pdf" type="button"><span aria-hidden="true">↓</span> Export PDF</button></div></div>
+          <form id="budget-form" autocomplete="off">
+            <label class="budget-field income-field"><span class="field-icon income-mark">＋</span><span class="field-label">Take-home income</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="income" value="120000" aria-label="Monthly take-home income"></label>
+            <div class="field-divider"><span>SPENDING</span><i></i></div>
+            <label class="budget-field"><span class="field-icon home-mark">⌂</span><span class="field-label">Home & rent</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="housing" value="30000" aria-label="Monthly home and rent spending"></label>
+            <label class="budget-field"><span class="field-icon food-mark">❋</span><span class="field-label">Food & groceries</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="food" value="14000" aria-label="Monthly food and groceries spending"></label>
+            <label class="budget-field"><span class="field-icon transit-mark">↗</span><span class="field-label">Transport</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="transport" value="6000" aria-label="Monthly transport spending"></label>
+            <label class="budget-field"><span class="field-icon utility-mark">⌁</span><span class="field-label">Bills & utilities</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="utilities" value="5000" aria-label="Monthly bills and utilities spending"></label>
+            <label class="budget-field"><span class="field-icon debt-mark">◎</span><span class="field-label">Debt payments</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="debt" value="8000" aria-label="Monthly debt payments"></label>
+            <label class="budget-field"><span class="field-icon lifestyle-mark">✳</span><span class="field-label">Lifestyle & other</span><span class="currency">₹</span><input type="number" min="0" step="100" inputmode="decimal" name="lifestyle" value="12000" aria-label="Monthly lifestyle and other spending"></label>
+            <div class="field-divider goals-divider"><span>SAVINGS PLAN</span><i></i></div>
+            <div class="goal-input-row"><label class="budget-field goal-field"><span class="field-icon goal-mark">✧</span><span class="field-label">Goal amount</span><span class="currency">₹</span><input type="number" min="0" step="500" inputmode="decimal" name="savingsGoal" value="200000" aria-label="Savings goal amount"></label><label class="budget-field goal-field"><span class="field-icon current-mark">◉</span><span class="field-label">Already saved</span><span class="currency">₹</span><input type="number" min="0" step="500" inputmode="decimal" name="currentSavings" value="65000" aria-label="Current savings amount"></label></div>
+          </form>
+          <div class="budget-footnote"><span>↻</span> Updates as you type. Figures stay in this tab.</div>
+        </article>
+
+        <div class="right-column">
+          <article class="panel chart-panel"><div class="panel-title-row"><div><h3>Where it goes</h3><p>Your entered monthly spending mix</p></div><button class="dots-button" aria-label="Chart details" type="button">···</button></div>
+            <div class="chart-content"><div class="donut-wrap"><div class="donut" id="spending-donut"><div class="donut-center"><span>SPENDING</span><strong id="donut-total">₹ 0</strong></div></div></div><div class="legend" id="spending-legend"></div></div>
+            <div class="chart-insight"><span class="insight-seed">✦</span><p id="spending-insight">Your breakdown will appear as you add figures.</p></div>
+          </article>
+          <article class="goal-card"><div class="goal-card-top"><div><span class="goal-kicker">ONE STEP AT A TIME</span><h3>A goal that feels <em>yours.</em></h3></div><span class="goal-star">✳</span></div><p>Small, steady steps count. Your goal progress is based on the savings you’ve entered.</p><div class="goal-bar-track"><span id="goal-bar"></span></div><div class="goal-card-foot"><span id="goal-saved">₹ 0 saved</span><span id="goal-total">of ₹ 0</span></div></article>
+        </div>
+      </section>
+
+      <section class="advisor-section" id="advisor"><div class="advisor-heading"><div><p class="eyebrow section-eyebrow">A THOUGHTFUL SECOND OPINION</p><h2>Ask Penny</h2></div><span class="ai-badge"><span class="ai-pulse"></span> AI BUDGET COMPANION</span></div>
+        <article class="chat-panel"><div class="chat-identity"><div class="penny-avatar"><img src="/leaf.svg" alt=""></div><div><strong>Penny</strong><span>Here to make the numbers feel simpler</span></div><span class="online-dot" aria-label="Ready"></span></div>
+          <div class="chat-messages" id="chat-messages" aria-live="polite" aria-label="Conversation"><div class="message assistant-message"><div class="message-avatar"><img src="/leaf.svg" alt=""></div><div class="bubble"><p>Hi there. I can help you think through your monthly budget. What would you like to understand a little better?</p><span class="message-time">YOUR BUDGET, YOUR PACE</span></div></div></div>
+          <div class="prompt-chips"><button type="button" class="prompt-chip" data-prompt="How much room do I have after my listed spending?">How much room do I have?</button><button type="button" class="prompt-chip" data-prompt="What are a few gentle ways to work toward my savings goal?">Help me plan for my goal</button><button type="button" class="prompt-chip" data-prompt="Explain my savings rate in simple terms.">Explain my savings rate</button></div>
+          <form class="chat-form" id="chat-form"><label class="sr-only" for="chat-input">Ask Penny a question</label><input id="chat-input" name="question" maxlength="1000" placeholder="Ask about your budget…" autocomplete="off"><button type="submit" id="send-button"><span>Send</span><span aria-hidden="true">↗</span></button></form>
+          <p class="chat-disclaimer">Your question and current budget summary are sent to the AI service. Don’t include account numbers or passwords. Penny offers general educational guidance, not professional financial, investment, tax or legal advice.</p>
+        </article>
+      </section>
+      <footer class="footer" id="about"><span>pennywise<span class="brand-dot">.</span> <span class="footer-sub">A calmer money moment.</span></span><span>Budget inputs aren’t stored by Pennywise.</span><a href="#overview">Back to top ↑</a></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
