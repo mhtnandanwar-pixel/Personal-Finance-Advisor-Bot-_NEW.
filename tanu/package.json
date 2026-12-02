@@ -1,0 +1,13 @@
+{
+  "name": "pennywise-ai",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A C-powered personal budget dashboard with an AI advisor chat.",
+  "packageManager": "npm@10.9.9",
+  "scripts": {
+    "build:core": "gcc -std=c11 -O2 -Wall -Wextra -Werror core/finance_core.c -lm -o core/finance_core",
+    "prestart": "npm run build:core",
+    "start": "node server.js",
+    "build": "npm run build:core"
+  }
+}
